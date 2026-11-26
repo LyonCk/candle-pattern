@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "seed": 33,
+  "structure": {
+    "initial_range_ticks": 143,
+    "title": "对称三角形",
+    "bars": [
+      [10322, 10418, 10289, 10388],
+      10531,
+      10632,
+      10591,
+      [10617, 10910, 10598, 10787],
+      10632,
+      10458,
+      10235,
+      [10219, 10241, 9950, 10062],
+      10174,
+      10418,
+      10470,
+      [10462, 10780, 10441, 10657],
+      10499,
+      10402,
+      10276,
+      [10254, 10281, 10125, 10201],
+      10282,
+      10406,
+      10516,
+      [10511, 10650, 10498, 10578],
+      10497,
+      10420,
+      10436,
+      [10429, 10452, 10300, 10352],
+      10445,
+      [10444, 10728, 10419, 10654],
+      10608,
+      10681
+    ],
+    "anchors": {
+      "peak_a": 5,
+      "trough_a": 9,
+      "peak_b": 13,
+      "trough_b": 17,
+      "peak_c": 21,
+      "trough_c": 25,
+      "breakout": 27
+    },
+    "checks": [
+      {
+        "label": "Descending highs",
+        "rule": "high[peak_a] > high[peak_b]"
+      },
+      {
+        "label": "Third high lower",
+        "rule": "high[peak_b] > high[peak_c]"
+      },
+      {
+        "label": "Ascending lows",
+        "rule": "low[trough_a] < low[trough_b]"
+      },
+      {
+        "label": "Third low higher",
+        "rule": "low[trough_b] < low[trough_c]"
+      },
+      {
+        "label": "First upper touch",
+        "rule": "high[peak_a] = max.high[3:7]"
+      },
+      {
+        "label": "Second upper touch",
+        "rule": "high[peak_b] = max.high[11:15]"
+      },
+      {
+        "label": "Third upper touch",
+        "rule": "high[peak_c] = max.high[19:23]"
+      },
+      {
+        "label": "First lower touch",
+        "rule": "low[trough_a] = min.low[7:11]"
+      },
+      {
+        "label": "Second lower touch",
+        "rule": "low[trough_b] = min.low[15:19]"
+      },
+      {
+        "label": "Third lower touch",
+        "rule": "low[trough_c] = min.low[23:26]"
+      },
+      {
+        "label": "Middle high near resistance",
+        "rule": "high[peak_b] - line.resistance[peak_b] <= 0.05*line.resistance[trough_a] - 0.05*line.support[trough_a]"
+      },
+      {
+        "label": "Middle high close to resistance",
+        "rule": "line.resistance[peak_b] - high[peak_b] <= 0.05*line.resistance[trough_a] - 0.05*line.support[trough_a]"
+      },
+      {
+        "label": "Middle low near support",
+        "rule": "low[trough_b] - line.support[trough_b] <= 0.05*line.resistance[trough_a] - 0.05*line.support[trough_a]"
+      },
+      {
+        "label": "Middle low close to support",
+        "rule": "line.support[trough_b] - low[trough_b] <= 0.05*line.resistance[trough_a] - 0.05*line.support[trough_a]"
+      }
+    ],
+    "variant_checks": [
+      {
+        "label": "Close above projected upper boundary",
+        "rule": "close[breakout] > line.resistance[breakout]",
+        "as_of": "breakout"
+      }
+    ],
+    "lines": {
+      "resistance": {
+        "type": "trend",
+        "from": {
+          "anchor": "peak_a",
+          "price": "high"
+        },
+        "to": {
+          "anchor": "peak_c",
+          "price": "high"
+        },
+        "span": [
+          "peak_a",
+          "breakout"
+        ]
+      },
+      "support": {
+        "type": "trend",
+        "from": {
+          "anchor": "trough_a",
+          "price": "low"
+        },
+        "to": {
+          "anchor": "trough_c",
+          "price": "low"
+        },
+        "span": [
+          "trough_a",
+          "breakout"
+        ]
+      }
+    }
+  }
+}

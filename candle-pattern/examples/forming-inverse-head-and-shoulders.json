@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "seed": 5,
+  "structure": {
+    "initial_range_ticks": 52,
+    "title": "头肩底",
+    "anchors": {
+      "left": 13,
+      "peak_a": 18,
+      "head": 27,
+      "peak_b": 37,
+      "right": 43,
+      "last": 49
+    },
+    "checks": [
+      {
+        "label": "Prior decline",
+        "rule": "close[1] > close[left]"
+      },
+      {
+        "label": "Left low",
+        "rule": "low[left] = min.low[1:peak_a]"
+      },
+      {
+        "label": "Head low",
+        "rule": "low[head] = min.low[peak_a:peak_b]"
+      },
+      {
+        "label": "Right low",
+        "rule": "low[right] = min.low[peak_b:49]"
+      },
+      {
+        "label": "Head below left shoulder",
+        "rule": "low[head] < low[left]"
+      },
+      {
+        "label": "First rebound high",
+        "rule": "high[peak_a] = max.high[left:head]"
+      },
+      {
+        "label": "Second rebound high",
+        "rule": "high[peak_b] = max.high[head:right]"
+      },
+      {
+        "label": "Right rebound",
+        "rule": "close[last] > close[right]",
+        "as_of": "last"
+      },
+      {
+        "label": "Head below right shoulder",
+        "rule": "low[head] < low[right]"
+      },
+      {
+        "label": "No close above the neckline",
+        "rule": "close[@] <= line.neckline[@]",
+        "as_of": "last",
+        "for_each": {
+          "through": "last",
+          "from": "right"
+        }
+      }
+    ],
+    "variant_checks": [
+      {
+        "label": "Right shoulder higher",
+        "rule": "low[right] > low[left]"
+      },
+      {
+        "label": "Gap below one quarter of head depth",
+        "rule": "4*low[right] - 4*low[left] <= low[left] - low[head]"
+      }
+    ],
+    "bars": [
+      11030,
+      10978,
+      11002,
+      10860,
+      10740,
+      10789,
+      10603,
+      10495,
+      10350,
+      10295,
+      10319,
+      10164,
+      [10170, 10193, 10070, 10141],
+      10218,
+      10290,
+      10253,
+      10373,
+      [10381, 10520, 10360, 10478],
+      [10498, 10505, 10397, 10404],
+      10356,
+      10368,
+      10285,
+      10106,
+      10144,
+      9998,
+      9868,
+      [9854, 9906, 9750, 9826],
+      9867,
+      9849,
+      9948,
+      10090,
+      10042,
+      10197,
+      10257,
+      10218,
+      10377,
+      [10369, 10520, 10341, 10486],
+      10427,
+      [10447, 10470, 10375, 10380],
+      10395,
+      10289,
+      10208,
+      [10213, 10248, 10119, 10183],
+      10225,
+      10209,
+      10316,
+      10388,
+      10350,
+      10449
+    ],
+    "lines": {
+      "neckline": {
+        "type": "trend",
+        "from": {
+          "anchor": "peak_a",
+          "price": "high"
+        },
+        "to": {
+          "anchor": "peak_b",
+          "price": "high"
+        },
+        "span": [
+          "peak_a",
+          "last"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "seed": 2,
+  "structure": {
+    "initial_range_ticks": 90,
+    "title": "三次试探高点",
+    "anchors": {
+      "first": 6,
+      "second": 14,
+      "third": 22
+    },
+    "checks": [
+      {
+        "label": "First approach",
+        "rule": "high[@] < line.resistance[@]",
+        "as_of": "first",
+        "for_each": {
+          "before": "first"
+        }
+      },
+      {
+        "label": "First test reaches resistance",
+        "rule": "high[first] = line.resistance[first]",
+        "as_of": "first"
+      },
+      {
+        "label": "First retreat",
+        "rule": "high[@] < line.resistance[@]",
+        "as_of": "second",
+        "for_each": {
+          "after": "first",
+          "before": "second"
+        }
+      },
+      {
+        "label": "Second test",
+        "rule": "high[second] = line.resistance[second]",
+        "as_of": "second"
+      },
+      {
+        "label": "Second retreat",
+        "rule": "high[@] < line.resistance[@]",
+        "as_of": 21,
+        "for_each": {
+          "after": "second",
+          "before": "third"
+        }
+      },
+      {
+        "label": "Close approaching resistance",
+        "rule": "line.resistance[21] - close[21] <= range[first]",
+        "as_of": 21
+      },
+      {
+        "label": "Intrabar break",
+        "rule": "high[third] > line.resistance[third]",
+        "as_of": "third"
+      },
+      {
+        "label": "Opened below resistance",
+        "rule": "open[third] < line.resistance[third]",
+        "as_of": "third"
+      },
+      {
+        "label": "Closed back below",
+        "rule": "close[third] < line.resistance[third]",
+        "as_of": "third"
+      }
+    ],
+    "bars": [
+      9950,
+      10040,
+      10010,
+      10115,
+      10255,
+      [10254, 10400, 10235, 10348],
+      10272,
+      [10295, 10331, 10075, 10118],
+      10097,
+      10146,
+      10111,
+      10233,
+      10304,
+      [10302, 10400, 10278, 10332],
+      10229,
+      10184,
+      10061,
+      10113,
+      10107,
+      10241,
+      10293,
+      [10298, 10488, 10274, 10357]
+    ],
+    "lines": {
+      "resistance": {
+        "type": "horizontal",
+        "through": {
+          "anchor": "first",
+          "price": "high"
+        },
+        "span": [
+          "first",
+          "third"
+        ]
+      }
+    }
+  }
+}

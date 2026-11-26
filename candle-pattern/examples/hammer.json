@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 85,
+    "title": "锤头线",
+    "bars": [
+      [11010, 11040, 10870, 10915],
+      10830,
+      10876,
+      10710,
+      10611,
+      10634,
+      10478,
+      10384,
+      [10320, 10398, 10084, 10378]
+    ],
+    "anchors": {
+      "prior": 8,
+      "hammer": 9
+    },
+    "checks": [
+      {
+        "label": "Earlier decline",
+        "rule": "close[1] - close[prior] > 0"
+      },
+      {
+        "label": "Nonzero body",
+        "rule": "body[hammer] > 0"
+      },
+      {
+        "label": "Long lower wick",
+        "rule": "lower[hammer] >= 2*body[hammer]"
+      },
+      {
+        "label": "Short upper wick",
+        "rule": "upper[hammer] <= 0.5*body[hammer]"
+      }
+    ]
+  }
+}

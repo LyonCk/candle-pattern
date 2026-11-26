@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="456" viewBox="387 200 656 456">
+  <rect x="387" y="200" width="656" height="456" fill="white" />
+  <g id="candle-1">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 435 541.88354 L 435 629.726" />
+    <path fill="#c74444" stroke="none" d="M 413 558.06506 L 457 558.06506 L 457 597.36304 L 413 597.36304 Z" />
+  </g>
+  <g id="candle-2">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 515 481.31845 L 515 587.1918" />
+    <path fill="#c74444" stroke="none" d="M 493 481.78082 L 537 481.78082 L 537 565 L 493 565 Z" />
+  </g>
+  <g id="candle-3">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 595 480.8562 L 595 505.82193" />
+    <path fill="#16845b" stroke="none" d="M 573 490.56506 L 617 490.56506 L 617 505.82187 L 573 505.82187 Z" />
+  </g>
+  <g id="candle-4">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 675 439.2466 L 675 550.2055" />
+    <path fill="#c74444" stroke="none" d="M 653 440.17123 L 697 440.17123 L 697 507.20892 L 653 507.20892 Z" />
+  </g>
+  <g id="candle-5">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 755 358.33905 L 755 442.02054" />
+    <path fill="#c74444" stroke="none" d="M 733 405.49658 L 777 405.49658 L 777 425.83905 L 733 425.83905 Z" />
+  </g>
+  <g id="candle-6">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 835 322.2774 L 835 424.45206" />
+    <path fill="#c74444" stroke="none" d="M 813 370.82193 L 857 370.82193 L 857 401.33563 L 813 401.33563 Z" />
+  </g>
+  <g id="candle-7">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 915 250.15411 L 915 384.69177" />
+    <path fill="#c74444" stroke="none" d="M 893 272.80823 L 937 272.80823 L 937 366.1986 L 893 366.1986 Z" />
+  </g>
+  <g id="candle-8">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 995 226.113 L 995 414.7432" />
+    <path fill="#16845b" stroke="none" d="M 973 263.0993 L 1017 263.0993 L 1017 390.23972 L 973 390.23972 Z" />
+  </g>
+</svg>

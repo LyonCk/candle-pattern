@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 45,
+    "title": "倒锤头",
+    "anchors": {
+      "hammer": 8
+    },
+    "checks": [
+      {
+        "label": "Prior decline",
+        "rule": "close[1] - close[7] > 0"
+      },
+      {
+        "label": "Nonzero body",
+        "rule": "body[hammer] > 0"
+      },
+      {
+        "label": "Extended upper wick",
+        "rule": "upper[hammer] >= 2*body[hammer]"
+      },
+      {
+        "label": "Short lower wick",
+        "rule": "lower[hammer] <= 0.35*body[hammer]"
+      }
+    ],
+    "bars": [
+      10650,
+      10695,
+      10570,
+      10420,
+      10471,
+      10333,
+      10195,
+      [10180, 10323, 10172, 10211]
+    ]
+  }
+}

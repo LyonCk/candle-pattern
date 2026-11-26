@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="458" viewBox="347 193 736 458">
+  <rect x="347" y="193" width="736" height="458" fill="white" />
+  <g id="candle-1">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 395 219.43396 L 395 311.13208" />
+    <path fill="#16845b" stroke="none" d="M 373 240.23586 L 417 240.23586 L 417 295.42453 L 373 295.42453 Z" />
+  </g>
+  <g id="candle-2">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 475 300.09433 L 475 356.13208" />
+    <path fill="#16845b" stroke="none" d="M 453 300.51886 L 497 300.51886 L 497 340.84906 L 453 340.84906 Z" />
+  </g>
+  <g id="candle-3">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 555 309.8585 L 555 346.36792" />
+    <path fill="#c74444" stroke="none" d="M 533 316.2264 L 577 316.2264 L 577 346.36792 L 533 346.36792 Z" />
+  </g>
+  <g id="candle-4">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 635 316.2264 L 635 446.13205" />
+    <path fill="#16845b" stroke="none" d="M 613 317.07547 L 657 317.07547 L 657 397.3113 L 613 397.3113 Z" />
+  </g>
+  <g id="candle-5">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 715 342.9717 L 715 403.67926" />
+    <path fill="#16845b" stroke="none" d="M 693 384.5755 L 737 384.5755 L 737 389.24527 L 693 389.24527 Z" />
+  </g>
+  <g id="candle-6">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 795 345.09436 L 795 454.19812" />
+    <path fill="#16845b" stroke="none" d="M 773 385.84906 L 817 385.84906 L 817 434.6698 L 773 434.6698 Z" />
+  </g>
+  <g id="candle-7">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 875 419.81134 L 875 584.10376" />
+    <path fill="#16845b" stroke="none" d="M 853 434.6698 L 897 434.6698 L 897 576.0377 L 853 576.0377 Z" />
+  </g>
+  <g id="candle-8">
+    <path fill="#000000" stroke="#16845b" stroke-width="2" d="M 955 566.6981 L 955 624.43396" />
+    <path fill="#16845b" stroke="none" d="M 933 591.7453 L 977 591.7453 L 977 604.9057 L 933 604.9057 Z" />
+  </g>
+  <g id="candle-9">
+    <path fill="#000000" stroke="#c74444" stroke-width="2" d="M 1035 457.1698 L 1035 597.68866" />
+    <path fill="#c74444" stroke="none" d="M 1013 483.066 L 1057 483.066 L 1057 576.4623 L 1013 576.4623 Z" />
+  </g>
+</svg>

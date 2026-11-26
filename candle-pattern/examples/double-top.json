@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 80,
+    "title": "双顶",
+    "bars": [
+      [9590, 9820, 9566, 9770],
+      9850,
+      9780,
+      9920,
+      10030,
+      10185,
+      10118,
+      10310,
+      10420,
+      10560,
+      [10533, 10920, 10510, 10708],
+      10596,
+      10410,
+      10461,
+      [10454, 10491, 10210, 10321],
+      10371,
+      10521,
+      10487,
+      10636,
+      [10630, 10887, 10591, 10740],
+      10658,
+      10472,
+      10419,
+      10360,
+      [10367, 10386, 10065, 10141],
+      10214,
+      10112,
+      10056
+    ],
+    "anchors": {
+      "left": 11,
+      "valley": 15,
+      "right": 20,
+      "breakdown": 25
+    },
+    "checks": [
+      {
+        "label": "Prior rise",
+        "rule": "close[left] > close[1]"
+      },
+      {
+        "label": "First top is a local high",
+        "rule": "high[left] = max.high[8:13]"
+      },
+      {
+        "label": "Second top is a local high",
+        "rule": "high[right] = max.high[17:23]"
+      },
+      {
+        "label": "First top close to second",
+        "rule": "high[left] - high[right] <= 0.15*high[right] - 0.15*low[valley]"
+      },
+      {
+        "label": "Second top close to first",
+        "rule": "high[right] - high[left] <= 0.15*high[left] - 0.15*low[valley]"
+      },
+      {
+        "label": "Neckline between the tops",
+        "rule": "low[valley] = min.low[left:right]"
+      },
+      {
+        "label": "First peak height",
+        "rule": "high[left] > low[valley]"
+      },
+      {
+        "label": "Second peak height",
+        "rule": "high[right] > low[valley]"
+      },
+      {
+        "label": "No earlier confirming close",
+        "rule": "close[@] >= line.neckline[@]",
+        "as_of": "breakdown",
+        "for_each": {
+          "from": "right",
+          "before": "breakdown"
+        }
+      },
+      {
+        "label": "Confirmed close below neckline",
+        "rule": "close[breakdown] < line.neckline[breakdown]",
+        "as_of": "breakdown"
+      }
+    ],
+    "lines": {
+      "neckline": {
+        "type": "horizontal",
+        "through": {
+          "anchor": "valley",
+          "price": "low"
+        },
+        "span": [
+          "left",
+          26
+        ]
+      }
+    }
+  }
+}

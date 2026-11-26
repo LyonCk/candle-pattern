@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 140,
+    "title": "流星线",
+    "bars": [
+      [9740, 9870, 9724, 9830],
+      9970,
+      9918,
+      10042,
+      10137,
+      10097,
+      10293,
+      10357,
+      [10402, 10728, 10335, 10350]
+    ],
+    "anchors": {
+      "prior": 8,
+      "star": 9
+    },
+    "checks": [
+      {
+        "label": "Earlier rise",
+        "rule": "close[prior] - close[1] > 0"
+      },
+      {
+        "label": "Nonzero body",
+        "rule": "body[star] > 0"
+      },
+      {
+        "label": "Long upper wick",
+        "rule": "upper[star] >= 2*body[star]"
+      },
+      {
+        "label": "Short lower wick",
+        "rule": "lower[star] <= 0.5*body[star]"
+      }
+    ]
+  }
+}

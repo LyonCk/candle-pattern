@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "pattern": "double_bottom",
+  "appearance": "natural",
+  "relations": [
+    {"point": "right_bottom", "relative_to": "left_bottom", "price": "slightly_higher"}
+  ],
+  "palette": {"up": "#16845B", "down": "#C74444"},
+  "candle_overrides": [
+    {"target": {"anchor": "right_bottom"}, "color": "#2867C6"}
+  ],
+  "numbering": {
+    "mode": "range",
+    "from": {"anchor": "right_bottom"},
+    "count": 5,
+    "start": 1
+  }
+}

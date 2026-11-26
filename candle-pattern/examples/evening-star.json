@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 190,
+    "title": "黄昏星",
+    "bars": [
+      [9705, 9848, 9630, 9820],
+      10010,
+      9945,
+      10126,
+      10204,
+      10180,
+      [10212, 10633, 10199, 10577],
+      [10618, 10711, 10582, 10652],
+      [10592, 10631, 10318, 10365]
+    ],
+    "anchors": {
+      "prior": 6,
+      "first": 7,
+      "star": 8,
+      "last": 9
+    },
+    "checks": [
+      {
+        "label": "Earlier rise",
+        "rule": "close[prior] > close[1]"
+      },
+      {
+        "label": "Bullish first candle",
+        "rule": "close[first] > open[first]"
+      },
+      {
+        "label": "Small middle body",
+        "rule": "body[star] <= 0.25*body[first]"
+      },
+      {
+        "label": "Middle body gaps up",
+        "rule": "open[star] > close[first]"
+      },
+      {
+        "label": "Middle close remains above first body",
+        "rule": "close[star] > close[first]"
+      },
+      {
+        "label": "Negative final candle",
+        "rule": "close[last] < open[last]"
+      },
+      {
+        "label": "Close retraces at least half of first body",
+        "rule": "2*close[last] <= open[first] + close[first]"
+      },
+      {
+        "label": "Final body larger than middle body",
+        "rule": "body[last] > body[star]"
+      }
+    ]
+  }
+}

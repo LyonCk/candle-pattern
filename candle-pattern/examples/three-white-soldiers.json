@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 138,
+    "title": "红三兵",
+    "bars": [
+      [11196, 11202, 11018, 11051],
+      10913,
+      10973,
+      10777,
+      10721,
+      10488,
+      10512,
+      [10483, 10690, 10442, 10664],
+      [10593, 10846, 10576, 10817],
+      [10767, 11004, 10731, 10969]
+    ],
+    "anchors": {
+      "prior": 7,
+      "first": 8,
+      "second": 9,
+      "third": 10
+    },
+    "checks": [
+      {
+        "label": "Earlier decline",
+        "rule": "close[1] > close[prior]"
+      },
+      {
+        "label": "Positive first body",
+        "rule": "close[first] - open[first] > 0"
+      },
+      {
+        "label": "Positive second body",
+        "rule": "close[second] - open[second] > 0"
+      },
+      {
+        "label": "Positive third body",
+        "rule": "close[third] - open[third] > 0"
+      },
+      {
+        "label": "Short upper wick on first",
+        "rule": "upper[first] <= 0.25*body[first]"
+      },
+      {
+        "label": "Short upper wick on second",
+        "rule": "upper[second] <= 0.25*body[second]"
+      },
+      {
+        "label": "Short upper wick on third",
+        "rule": "upper[third] <= 0.25*body[third]"
+      },
+      {
+        "label": "Second opens inside first body",
+        "rule": "open[second] >= open[first]"
+      },
+      {
+        "label": "Second open below first close",
+        "rule": "open[second] <= close[first]"
+      },
+      {
+        "label": "Second closes higher",
+        "rule": "close[second] > close[first]"
+      },
+      {
+        "label": "Third opens inside second body",
+        "rule": "open[third] >= open[second]"
+      },
+      {
+        "label": "Third open below second close",
+        "rule": "open[third] <= close[second]"
+      },
+      {
+        "label": "Third closes higher",
+        "rule": "close[third] > close[second]"
+      },
+      {
+        "label": "Prominent first body",
+        "rule": "body[first] >= 0.5*range[first]"
+      },
+      {
+        "label": "Prominent second body",
+        "rule": "body[second] >= 0.5*range[second]"
+      },
+      {
+        "label": "Prominent third body",
+        "rule": "body[third] >= 0.5*range[third]"
+      }
+    ]
+  }
+}

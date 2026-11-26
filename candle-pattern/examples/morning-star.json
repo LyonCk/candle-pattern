@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 107,
+    "title": "启明星",
+    "bars": [
+      [11100, 11149, 10933, 10970],
+      10863,
+      10921,
+      10730,
+      10749,
+      10642,
+      [10642, 10677, 10290, 10309],
+      [10272, 10331, 10195, 10241],
+      [10308, 10589, 10258, 10528]
+    ],
+    "anchors": {
+      "prior": 6,
+      "first": 7,
+      "star": 8,
+      "last": 9
+    },
+    "checks": [
+      {
+        "label": "Earlier decline",
+        "rule": "close[prior] < close[1]"
+      },
+      {
+        "label": "Bearish first candle",
+        "rule": "close[first] < open[first]"
+      },
+      {
+        "label": "Small middle body",
+        "rule": "body[star] <= 0.25*body[first]"
+      },
+      {
+        "label": "Middle body gaps down",
+        "rule": "open[star] < close[first]"
+      },
+      {
+        "label": "Middle close remains below first body",
+        "rule": "close[star] < close[first]"
+      },
+      {
+        "label": "Positive final candle",
+        "rule": "close[last] > open[last]"
+      },
+      {
+        "label": "Close reclaims at least half of first body",
+        "rule": "2*close[last] >= open[first] + close[first]"
+      },
+      {
+        "label": "Final body larger than middle body",
+        "rule": "body[last] > body[star]"
+      }
+    ]
+  }
+}

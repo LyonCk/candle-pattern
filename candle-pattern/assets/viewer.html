@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 线图表预览</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #f2f3ef; color: #242b28; font: 14px/1.45 system-ui, sans-serif; }
+  main { max-width: 1680px; margin: auto; padding: clamp(12px, 2vw, 32px); }
+  .toolbar, figure { margin: 0; background: #fff; border: 1px solid #d8ded9; border-radius: 10px; }
+  .toolbar { margin-bottom: 12px; }
+  .toolbar-row, .controls, .options, label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .toolbar-row { padding: 10px 12px; column-gap: 16px; }
+  .exports { margin-inline-start: auto; }
+  .options { padding: 10px 12px; border-top: 1px solid #e0e5df; column-gap: 16px; }
+  label { color: #46554d; }
+  select, button, input:not([type="checkbox"]) {
+    min-height: 36px;
+    max-width: 100%;
+    padding: 5px 9px;
+    border: 1px solid #bcc8bf;
+    border-radius: 5px;
+    background: #fff;
+    color: #242b28;
+    font: inherit;
+  }
+  select, button, input[type="color"] { cursor: pointer; }
+  button:hover, button[aria-expanded="true"] { background: #edf2ee; }
+  :focus-visible { outline: 2px solid #205d47; outline-offset: 2px; }
+  input[type="checkbox"] { margin: 0; accent-color: #205d47; }
+  #index { width: 5em; }
+  #color { width: 42px; padding: 4px; }
+  #scale, #index { font-variant-numeric: tabular-nums; }
+  #download { background: #205d47; border-color: #205d47; color: #fff; }
+  #download:hover { background: #174735; }
+  .disclosure::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-inline-start: 8px;
+    vertical-align: 0.2em;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(45deg);
+  }
+  .disclosure[aria-expanded="true"]::after { transform: rotate(225deg); }
+  output { display: block; padding: 0 12px 10px; color: #932d2d; }
+  output:empty { display: none; }
+  figure { overflow: hidden; }
+  figure svg { display: block; width: 100%; height: auto; }
+  @media (max-width: 1050px) {
+    .exports { margin-inline-start: 0; }
+  }
+  @media (max-width: 540px) {
+    .toolbar-row .controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      width: 100%;
+    }
+    .toolbar-row label {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 6px;
+    }
+  }
+</style>
+<main>
+  <div class="toolbar" role="group" aria-label="图表工具栏">
+    <div class="toolbar-row">
+      <div class="controls" role="group" aria-label="外观">
+        <label><span>K 线配色</span> <select id="palette">
+          <option value="initial">原图配色</option>
+          <option value="cn">红涨绿跌</option>
+          <option value="us">绿涨红跌</option>
+          <option value="mono">黑白</option>
+        </select></label>
+        <label><span>背景</span> <select id="bg">
+          <option value="#ffffff">白色</option>
+          <option value="#faf6eb">米白</option>
+          <option value="#182029">深灰</option>
+        </select></label>
+        <button class="disclosure" type="button" aria-controls="chart-options" aria-expanded="false">图表设置</button>
+        <button id="candle-settings" class="disclosure" type="button" aria-controls="candle-options" aria-expanded="false">单根 K 线颜色</button>
+      </div>
+      <div class="controls exports" role="group" aria-label="导出">
+        <select id="format" aria-label="文件格式"><option>PNG</option><option>WebP</option><option>SVG</option></select>
+        <select id="scale" aria-label="图片尺寸"><option value="1"></option><option value="2"></option></select>
+        <button id="download" type="button">下载 PNG</button>
+      </div>
+    </div>
+    <div id="chart-options" class="options" role="group" aria-label="图表设置" hidden>
+      <label><input id="guides" type="checkbox"> <span>显示形态线</span></label>
+      <label><input id="axis" type="checkbox"> <span>显示价格刻度</span></label>
+      <label><input id="numbers" type="checkbox"> <span>显示已有编号</span></label>
+      <button id="reset" type="button">恢复初始设置</button>
+    </div>
+    <div id="candle-options" class="options" role="group" aria-label="单根 K 线颜色" hidden>
+      <label><span>序号</span> <input id="index" type="number" min="1" step="1" value="1"></label>
+      <label><span>颜色</span> <input id="color" type="color" value="#2867c6"></label>
+      <button id="apply" type="button">应用颜色</button>
+      <button id="clear" type="button">恢复该根涨跌色</button>
+    </div>
+    <output id="status" aria-live="polite"></output>
+  </div>
+  <figure aria-label="图表预览"></figure>
+</main>
+<template id="original"><!--CHART--></template>
+<script id="chart-data" type="application/json">/*CHART_DATA*/</script>
+<script>
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('chart-data').textContent);
+const chart = $('original').content.firstElementChild.cloneNode(true);
+document.querySelector('figure').append(chart);
+const title = chart.querySelector('title').textContent;
+
+const {width, height} = chart.viewBox.baseVal;
+for (const option of $('scale').options) {
+  option.textContent = (width * option.value) + ' × ' + (height * option.value);
+}
+const bars = [...chart.querySelectorAll('g[id^="candle-"]')];
+const background = chart.querySelector('path[fill="#ffffff"]');
+const axis = chart.querySelector('#price-scale');
+const guides = [chart.querySelector('#chart-guides'),chart.querySelector('#bottom-labels')].filter(Boolean);
+const numbered = [...chart.querySelectorAll('[id^="number-"],#counter-rule')];
+const accents = [...chart.querySelectorAll('path')].filter(p => !p.closest('g[id^="candle-"]') && p !== background)
+  .flatMap(p => ['fill','stroke'].filter(attr => ['#152336','#19273a','#526378','#2867c6','#788ba4','#e5ebf2'].includes(p.getAttribute(attr))).map(attr => [p,attr,p.getAttribute(attr)]));
+const initial = { palette:'initial', bg:'#ffffff', guides:true, numbers:true, axis:!!data.spec.show_price_scale,
+  local:{}, format:'PNG', scale:'1', ...data.initial };
+let view = {...structuredClone(initial), ...data.view};
+$('index').max = bars.length;
+$('numbers').disabled = !numbered.length;
+document.title = title + ' · 图表预览';
+function refresh() {
+  for (const key of ['palette','bg','format','scale']) $(key).value=view[key];
+  for (const key of ['guides','axis','numbers']) $(key).checked=view[key];
+  const dark=view.bg==='#182029', ink=dark?'#e9eeec':'#202625';
+  background.setAttribute('fill',view.bg);
+  const night={'#152336':ink,'#19273a':ink,'#526378':'#becbd5','#2867c6':'#82bcff','#788ba4':'#aab9c9','#e5ebf2':'#394550'};
+  for(const [p,attr,day] of accents) p.setAttribute(attr,dark?night[day]:day);
+  for(const p of guides) p.setAttribute('visibility',view.guides?'visible':'hidden');
+  axis.setAttribute('visibility',view.axis?'visible':'hidden');
+  for(const p of numbered) p.setAttribute('visibility',view.numbers?'visible':'hidden');
+  const mono=view.palette==='mono';
+  const red=dark?'#ff8480':'#c74444',green=dark?'#61cba8':'#16845b';
+  for(const [i,bar] of bars.entries()) {
+    const [open,,,close]=data.state.ohlc_ticks[i];
+    const direction=close===open?'flat':close>open?'up':'down';
+    let color=data.spec.palette[direction];
+    if(mono) color=ink;
+    else if(view.palette!=='initial') color=direction==='flat'?(dark?'#becbd5':'#56657b'):((direction==='up')===(view.palette==='cn')?red:green);
+    const local=Object.hasOwn(view.local,i+1)?view.local[i+1]:data.overrides[i+1];
+    color=local??color;
+    const [wick,body]=bar.children;
+    wick.setAttribute('stroke',color);
+    body.setAttribute('stroke',color);
+    if(/z\s*$/i.test(body.getAttribute('d'))) {
+      body.setAttribute('fill',mono && direction==='up'?view.bg:color);
+      body.setAttribute('stroke-width',mono?'1.2':'0');
+    }
+  }
+  $('scale').hidden=view.format==='SVG';
+  $('download').textContent='下载 '+view.format;
+  $('status').textContent='';
+}
+for(const key of ['palette','bg','format','scale','guides','axis','numbers']){
+  $(key).onchange=()=>{view[key]=$(key).type==='checkbox'?$(key).checked:$(key).value;refresh()};
+}
+function recolor(color){
+  if(!$('index').reportValidity() || !$('index').value) return;
+  view.local[$('index').value]=color;
+  refresh();
+}
+function setPanelOpen(button, open) {
+  button.setAttribute('aria-expanded', String(open));
+  $(button.getAttribute('aria-controls')).hidden = !open;
+}
+for (const button of document.querySelectorAll('.toolbar button[aria-controls]')) {
+  button.onclick = () => setPanelOpen(button, button.getAttribute('aria-expanded') === 'false');
+}
+chart.onclick=e=>{
+  const bar=e.target.closest('g[id^="candle-"]');
+  if (bar) {
+    $('index').value = bar.id.slice(7);
+    setPanelOpen($('candle-settings'), true);
+  }
+};
+$('apply').onclick=()=>recolor($('color').value);
+$('clear').onclick=()=>recolor(null);
+$('reset').onclick=()=>{view=structuredClone(initial);refresh()};
+function save(blob,filename){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('download').onclick=async()=>{
+  const format=view.format,scale=Number(view.scale);
+  const file=new Blob([new XMLSerializer().serializeToString(chart)],{type:'image/svg+xml;charset=utf-8'});
+  if(format==='SVG'){save(file,title+'.svg');return}
+  const url=URL.createObjectURL(file);
+  try{
+    const image=new Image();image.src=url;await image.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=width*scale;canvas.height=height*scale;
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    const mime=format==='WebP'?'image/webp':'image/png';
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,0.95));
+    if(!blob || blob.type!==mime) throw new Error('当前浏览器无法编码 '+format+'，请选择其他格式。');
+    save(blob,title+'.'+format.toLowerCase());
+  }catch(error){$('status').textContent=error.message}finally{URL.revokeObjectURL(url)}
+};
+refresh();
+</script></html>

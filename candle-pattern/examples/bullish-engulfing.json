@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "pattern": "custom",
+  "structure": {
+    "initial_range_ticks": 55,
+    "title": "阳包阴",
+    "anchors": {
+      "bear": 7,
+      "bull": 8
+    },
+    "checks": [
+      {
+        "label": "Prior decline",
+        "rule": "close[1] > close[6]"
+      },
+      {
+        "label": "Bearish first candle",
+        "rule": "open[bear] > close[bear]"
+      },
+      {
+        "label": "Bullish second candle",
+        "rule": "close[bull] > open[bull]"
+      },
+      {
+        "label": "Engulf lower body edge",
+        "rule": "open[bull] <= close[bear]"
+      },
+      {
+        "label": "Engulf upper body edge",
+        "rule": "close[bull] >= open[bear]"
+      },
+      {
+        "label": "Covering body is larger",
+        "rule": "body[bull] > body[bear]"
+      }
+    ],
+    "bars": [
+      10730,
+      10675,
+      10560,
+      10585,
+      10440,
+      10370,
+      [10381, 10403, 10244, 10265],
+      [10249, 10485, 10219, 10439]
+    ]
+  }
+}

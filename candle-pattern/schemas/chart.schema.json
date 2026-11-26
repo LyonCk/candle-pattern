@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candle Pattern Chart",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pattern"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "pattern": {"enum": ["double_bottom", "rising_wedge", "custom"]},
+    "structure": {"$ref": "#/$defs/structure"},
+    "tick_size": {"oneOf": [
+      {"type": "number", "exclusiveMinimum": 0},
+      {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}
+    ]},
+    "show_price_scale": {"type": "boolean"},
+    "stage": {"enum": ["confirmed", "forming"]},
+    "appearance": {"enum": ["balanced", "natural"]},
+    "seed": {"type": "integer"},
+    "relations": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {"$ref": "#/$defs/relation"}
+    },
+    "right_bottom_delta_ticks": {"type": "integer"},
+    "adjust_right_bottom_steps": {"type": "integer"},
+    "right_bottom_index": {"type": "integer", "minimum": 1},
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "up": {"$ref": "#/$defs/color"},
+        "down": {"$ref": "#/$defs/color"},
+        "flat": {"$ref": "#/$defs/color"}
+      }
+    },
+    "candle_overrides": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/override"}
+    },
+    "numbering": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/numberAll"},
+        {"$ref": "#/$defs/numberRange"},
+        {"$ref": "#/$defs/numberSelected"}
+      ]
+    }
+  },
+  "if": {"properties": {"pattern": {"const": "custom"}}},
+  "then": {"required": ["structure"]},
+  "else": {"not": {"required": ["structure"]}},
+  "$defs": {
+    "structure": {
+      "type": "object", "required": ["title", "bars", "checks"], "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "initial_range_ticks": {"type": "integer", "minimum": 2, "maximum": 9007199254740991},
+        "bars": {"type": "array", "minItems": 1, "items": {"oneOf": [
+          {"type": "integer"},
+          {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer"}}
+        ]}},
+        "anchors": {"type": "object", "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"}, "additionalProperties": {"$ref": "#/$defs/index"}},
+        "checks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/check"}},
+        "variant_checks": {"type": "array", "items": {"$ref": "#/$defs/check"}},
+        "lines": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/name"},
+          "additionalProperties": {"$ref": "#/$defs/line"}
+        },
+        "guides": {"type": "array", "items": {
+          "type": "array", "minItems": 4, "maxItems": 4,
+          "prefixItems": [{"$ref": "#/$defs/index"}, {"type":"integer"}, {"$ref": "#/$defs/index"}, {"type":"integer"}]
+        }}
+      }
+    },
+    "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+    "index": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "position": {"oneOf": [{"$ref": "#/$defs/index"}, {"$ref": "#/$defs/name"}]},
+    "check": {
+      "type": "object", "required": ["label", "rule"], "additionalProperties": false,
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "rule": {"type": "string", "minLength": 1},
+        "as_of": {"$ref": "#/$defs/position"},
+        "for_each": {"$ref": "#/$defs/observationRange"}
+      }
+    },
+    "observationRange": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "from": {"$ref": "#/$defs/position"},
+        "after": {"$ref": "#/$defs/position"},
+        "through": {"$ref": "#/$defs/position"},
+        "before": {"$ref": "#/$defs/position"}
+      },
+      "not": {"required": ["from", "after"]},
+      "oneOf": [{"required": ["through"]}, {"required": ["before"]}]
+    },
+    "pricePoint": {
+      "type": "object", "required": ["anchor", "price"], "additionalProperties": false,
+      "properties": {
+        "anchor": {"$ref": "#/$defs/name"},
+        "price": {"enum": ["open", "high", "low", "close"]}
+      }
+    },
+    "line": {
+      "type": "object", "required": ["type", "span"], "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["horizontal", "trend", "parallel"]},
+        "span": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"$ref": "#/$defs/position"}
+        },
+        "through": {"$ref": "#/$defs/pricePoint"},
+        "from": {"$ref": "#/$defs/pricePoint"},
+        "to": {"$ref": "#/$defs/pricePoint"},
+        "parallel_to": {"$ref": "#/$defs/name"}
+      },
+      "oneOf": [
+        {
+          "properties": {"type": {"const": "horizontal"}, "from": false, "to": false, "parallel_to": false},
+          "required": ["through"]
+        },
+        {
+          "properties": {"type": {"const": "trend"}, "through": false, "parallel_to": false},
+          "required": ["from", "to"]
+        },
+        {
+          "properties": {"type": {"const": "parallel"}, "from": false, "to": false},
+          "required": ["through", "parallel_to"]
+        }
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["point", "relative_to", "price"],
+      "properties": {
+        "point": {"const": "right_bottom"},
+        "relative_to": {"const": "left_bottom"},
+        "price": {"enum": ["slightly_higher", "slightly_lower", "near_equal"]}
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "index": {"$ref": "#/$defs/index"}
+      },
+      "oneOf": [{"required": ["anchor"]}, {"required": ["index"]}]
+    },
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from"],
+      "properties": {
+        "from": {"$ref": "#/$defs/point"},
+        "to": {"$ref": "#/$defs/point"},
+        "count": {"$ref": "#/$defs/index"}
+      },
+      "oneOf": [{"required": ["to"]}, {"required": ["count"]}]
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "color"],
+      "properties": {
+        "target": {"oneOf": [{"$ref": "#/$defs/point"}, {"$ref": "#/$defs/range"}]},
+        "color": {"oneOf": [{"$ref": "#/$defs/color"}, {"type": "null"}]}
+      }
+    },
+    "numberAll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {"const": "all"},
+        "start": {"$ref": "#/$defs/index"}
+      }
+    },
+    "numberRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "from"],
+      "properties": {
+        "mode": {"const": "range"},
+        "start": {"$ref": "#/$defs/index"},
+        "from": {"$ref": "#/$defs/point"},
+        "to": {"$ref": "#/$defs/point"},
+        "count": {"$ref": "#/$defs/index"}
+      },
+      "oneOf": [{"required": ["to"]}, {"required": ["count"]}]
+    },
+    "numberSelected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "targets"],
+      "properties": {
+        "mode": {"const": "selected"},
+        "start": {"$ref": "#/$defs/index"},
+        "targets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/point"}}
+      }
+    }
+  }
+}

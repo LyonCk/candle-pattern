@@ -1,0 +1,16 @@
+{
+  "name": "candle-pattern",
+  "version": "0.4.0",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "2.6.2",
+    "ajv": "8.20.0"
+  }
+}
